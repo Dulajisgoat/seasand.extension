@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "seasand — Pomodoro Focus Timer",
+  "short_name": "seasand",
+  "version": "1.0.0",
+  "description": "A calm pomodoro timer with tasks, gentle stats and synthesized coastal sounds. Find your rhythm, focus naturally.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "seasand — find your rhythm",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "alarms", "notifications", "offscreen"]
+}
