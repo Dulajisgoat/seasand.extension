@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>seasand — focus naturally</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-shell" id="app" data-theme="light">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="brand-name">seasand<span class="brand-period">.</span></div>
+          <div class="brand-tagline">find your rhythm. focus naturally.</div>
+        </div>
+      </div>
+      <button class="icon-button top-theme" id="quick-theme" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
+      </button>
+    </header>
+
+    <nav class="tabbar" aria-label="Main navigation">
+      <button class="tab-button active" data-view="focus" type="button"><span class="tab-dot"></span>focus</button>
+      <button class="tab-button" data-view="tasks" type="button">tasks</button>
+      <button class="tab-button" data-view="insights" type="button">insights</button>
+      <button class="tab-button" data-view="settings" type="button">settings</button>
+    </nav>
+
+    <main class="main-content">
+      <section class="view active" id="view-focus" aria-labelledby="focus-heading">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow" id="today-label">your little corner of calm</p>
+            <h1 id="focus-heading">make room to focus.</h1>
+          </div>
+          <div class="cycle-indicator" title="Focus sessions in this cycle"><span class="cycle-count" id="cycle-count">0</span><span class="cycle-total" id="cycle-total">/ 4</span><span class="cycle-caption">cycle</span></div>
+        </div>
+
+        <div class="timer-card">
+          <div class="timer-topline"><span class="status-dot" id="status-dot"></span><span id="timer-status">ready when you are</span><span class="timer-mode-label" id="timer-mode-label">focus session</span></div>
+          <div class="timer-wrap">
+            <svg class="timer-ring" viewBox="0 0 260 260" role="img" aria-label="Timer progress">
+              <circle class="ring-track" cx="130" cy="130" r="111"></circle>
+              <circle class="ring-progress" id="ring-progress" cx="130" cy="130" r="111"></circle>
+              <circle class="ring-orbit" cx="130" cy="130" r="121"></circle>
+            </svg>
+            <div class="timer-center">
+              <span class="timer-kicker" id="timer-kicker">FOCUS</span>
+              <time class="timer-time" id="timer-time">25:00</time>
+              <span class="timer-subtitle" id="timer-subtitle">a little progress, steadily</span>
+            </div>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Timer mode">
+            <button class="mode-button active" data-mode="focus" type="button">focus <span>25</span></button>
+            <button class="mode-button" data-mode="shortBreak" type="button">short <span>5</span></button>
+            <button class="mode-button" data-mode="longBreak" type="button">long <span>15</span></button>
+          </div>
+          <div class="timer-actions">
+            <button class="button-primary" id="start-pause" type="button"><span class="button-icon" id="start-icon">▶</span><span id="start-label">start focus</span></button>
+            <button class="button-secondary" id="reset-timer" type="button" aria-label="Reset timer" title="Reset timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.5M4 4v4.5h4.5"/></svg></button>
+          </div>
+          <div class="current-task-line">
+            <span class="tiny-label">working on</span>
+            <button class="current-task-button" id="current-task-button" type="button"><span id="current-task-title">choose a task</span><span class="task-chevron">↗</span></button>
+          </div>
+        </div>
+
+        <div class="under-timer-row">
+          <div class="goal-mini"><span class="mini-icon">◷</span><div><strong id="today-focus">0m</strong><span>focused today</span></div></div>
+          <div class="goal-mini"><span class="mini-icon wave-icon">≈</span><div><strong id="today-goal">0 / 2h</strong><span>daily intention</span></div></div>
+        </div>
+
+        <div class="sound-panel">
+          <div class="sound-heading"><div><span class="eyebrow">set the atmosphere</span><h2>ambient sounds</h2></div><span class="sound-note">continues in the background</span></div>
+          <div class="sound-options" role="group" aria-label="Ambient sound">
+            <button class="sound-option active" data-sound="off" type="button"><span class="sound-symbol">○</span>off</button>
+            <button class="sound-option" data-sound="ocean" type="button"><span class="sound-symbol">≈</span>ocean</button>
+            <button class="sound-option" data-sound="rain" type="button"><span class="sound-symbol">ˑ</span>rain</button>
+            <button class="sound-option" data-sound="wind" type="button"><span class="sound-symbol">⌁</span>wind</button>
+          </div>
+          <div class="volume-row"><span class="volume-label">volume</span><input id="sound-volume" type="range" min="0" max="100" value="28" aria-label="Ambient sound volume"><span class="volume-value" id="volume-value">28%</span></div>
+        </div>
+        <p class="footer-mantra">slow is a rhythm, too.</p>
+      </section>
+
+      <section class="view" id="view-tasks" aria-labelledby="tasks-heading" hidden>
+        <div class="page-heading"><p class="eyebrow">clear a little space</p><h1 id="tasks-heading">your tasks.</h1><p class="page-description">give your attention somewhere to land.</p></div>
+        <form class="task-composer" id="task-form">
+          <label class="sr-only" for="new-task-title">task name</label>
+          <input id="new-task-title" maxlength="120" placeholder="what needs your attention?" autocomplete="off" required>
+          <label class="sr-only" for="new-task-sessions">planned sessions</label>
+          <input id="new-task-sessions" class="session-count-input" type="number" min="1" max="99" value="1" aria-label="Planned focus sessions">
+          <button class="add-task-button" type="submit" aria-label="Add task">+</button>
+        </form>
+        <div class="task-summary"><span id="task-open-count">0 open</span><span id="task-complete-count">0 completed</span></div>
+        <div class="task-list" id="task-list"><div class="empty-state"><span class="empty-mark">＋</span><strong>a clean slate.</strong><span>add a task and make a little progress.</span></div></div>
+        <p class="helper-note">the number beside each task is how many focus sessions you plan to give it.</p>
+      </section>
+
+      <section class="view" id="view-insights" aria-labelledby="insights-heading" hidden>
+        <div class="page-heading"><p class="eyebrow">small steps add up</p><h1 id="insights-heading">your rhythm.</h1><p class="page-description">a quiet look at the time you’ve made.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">total focus</span><strong class="stat-value" id="stat-total-focus">0m</strong><span class="stat-foot">all time</span></article>
+          <article class="stat-card"><span class="stat-label">sessions</span><strong class="stat-value" id="stat-sessions">0</strong><span class="stat-foot">completed</span></article>
+          <article class="stat-card"><span class="stat-label">current streak</span><strong class="stat-value" id="stat-streak">0 <small>days</small></strong><span class="stat-foot">one day at a time</span></article>
+          <article class="stat-card"><span class="stat-label">today</span><strong class="stat-value" id="stat-today">0m</strong><span class="stat-foot" id="stat-goal-foot">daily intention</span></article>
+        </div>
+        <div class="chart-panel">
+          <div class="panel-heading"><div><span class="eyebrow">last seven days</span><h2>a week in focus</h2></div><span class="chart-unit">minutes</span></div>
+          <div class="weekly-chart" id="weekly-chart" aria-label="Weekly focus time chart"></div>
+        </div>
+        <div class="history-panel">
+          <div class="panel-heading"><div><span class="eyebrow">the little wins</span><h2>recent sessions</h2></div><span class="history-count" id="history-count">0 entries</span></div>
+          <div id="session-history" class="session-history"><div class="empty-history">your completed sessions will appear here.</div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings" aria-labelledby="settings-heading" hidden>
+        <div class="page-heading"><p class="eyebrow">make it yours</p><h1 id="settings-heading">your preferences.</h1><p class="page-description">a few thoughtful details, just right.</p></div>
+        <form id="settings-form" class="settings-form">
+          <div class="settings-panel">
+            <div class="settings-panel-heading"><span class="settings-icon">◷</span><div><h2>timer lengths</h2><p>choose a pace that feels natural.</p></div></div>
+            <div class="duration-grid">
+              <label>focus <span class="input-suffix"><input name="focus" type="number" min="1" max="180" value="25"><i>min</i></span></label>
+              <label>short break <span class="input-suffix"><input name="shortBreak" type="number" min="1" max="60" value="5"><i>min</i></span></label>
+              <label>long break <span class="input-suffix"><input name="longBreak" type="number" min="1" max="90" value="15"><i>min</i></span></label>
+              <label>long break every <span class="input-suffix"><input name="longBreakInterval" type="number" min="2" max="12" value="4"><i>sessions</i></span></label>
+            </div>
+          </div>
+          <div class="settings-panel">
+            <div class="settings-panel-heading"><span class="settings-icon">◌</span><div><h2>your environment</h2><p>keep the little things in balance.</p></div></div>
+            <label class="setting-row"><span><strong>appearance</strong><small>follow your system or choose a theme.</small></span><select name="theme"><option value="system">system</option><option value="light">light</option><option value="dark">dark</option></select></label>
+            <label class="setting-row"><span><strong>daily focus goal</strong><small>a gentle intention, not a deadline.</small></span><span class="input-suffix goal-input"><input name="dailyGoalMinutes" type="number" min="15" max="720" value="120"><i>min</i></span></label>
+          </div>
+          <div class="settings-panel">
+            <div class="settings-panel-heading"><span class="settings-icon">⌁</span><div><h2>session flow</h2><p>decide what happens when a timer ends.</p></div></div>
+            <label class="setting-row"><span><strong>automatically start next session</strong><small>move from focus to break, then back again.</small></span><input class="toggle-input" name="autoStartNext" type="checkbox"><span class="toggle-ui" aria-hidden="true"></span></label>
+            <label class="setting-row"><span><strong>completion notifications</strong><small>a small reminder when time is up.</small></span><input class="toggle-input" name="notifications" type="checkbox" checked><span class="toggle-ui" aria-hidden="true"></span></label>
+          </div>
+          <div class="settings-actions"><button class="button-primary save-settings" type="submit">save preferences</button><button class="text-button" id="reset-settings" type="button">reset settings</button></div>
+          <p class="settings-feedback" id="settings-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
