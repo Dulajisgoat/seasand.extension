@@ -1,0 +1,13 @@
+{
+  "name": "seasand-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-tests.cjs",
+    "check": "node --check background.js && node --check popup.js && node --check offscreen.js && node --check src/core.js && node --check tests/run-tests.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
