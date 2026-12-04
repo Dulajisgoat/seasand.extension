@@ -1,2 +1,1 @@
-# seasand.extension
 extension.
