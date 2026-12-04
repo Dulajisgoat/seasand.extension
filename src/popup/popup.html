@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>seasand</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M2.5 10.5c2.2-2.8 4.4-2.8 6.6 0s4.4 2.8 6.6 0 4.4-2.8 6.6 0"/>
+        <path d="M2.5 15.5c2.2-2.8 4.4-2.8 6.6 0s4.4 2.8 6.6 0 4.4-2.8 6.6 0"/>
+      </svg>
+      <span class="brand-name">seasand</span>
+    </div>
+    <div class="header-side">
+      <span class="streak-chip" id="streakChip" hidden>
+        <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c1 3-1.2 4.2-2.3 5.8C8.3 10.2 7 11.6 7 14a5 5 0 0 0 10 0c0-1.8-.8-3.1-1.7-4.3-.4 1-1 1.7-2 2.3.5-2.9-.8-6.7-1.3-9.5z"/></svg>
+        <span id="streakChipValue">3</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="views" id="views">
+
+    <!-- ============================== TIMER ============================== -->
+    <section class="view view-timer" id="view-timer" role="tabpanel" aria-labelledby="tab-timer">
+      <div class="mode-switch" role="group" aria-label="Session type" id="modeSwitch">
+        <button class="mode-btn is-active" data-mode="focus" type="button">Focus</button>
+        <button class="mode-btn" data-mode="short" type="button">Short</button>
+        <button class="mode-btn" data-mode="long" type="button">Long</button>
+      </div>
+
+      <div class="tide-wrap">
+        <svg class="tide" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <clipPath id="tideClip"><circle cx="120" cy="120" r="102"/></clipPath>
+          </defs>
+          <circle class="tide-basin" cx="120" cy="120" r="102"/>
+          <g clip-path="url(#tideClip)">
+            <g class="tide-water" id="tideWater">
+              <path class="wave wave-back" d="M-240 7 Q-210 -3 -180 7 T-120 7 T-60 7 T0 7 T60 7 T120 7 T180 7 T240 7 T300 7 T360 7 T420 7 T480 7 L480 37 L-240 37 Z"/>
+              <path class="wave wave-front" d="M-240 0 Q-210 -7 -180 0 T-120 0 T-60 0 T0 0 T60 0 T120 0 T180 0 T240 0 T300 0 T360 0 T420 0 T480 0 L480 30 L-240 30 Z"/>
+              <rect class="tide-body" x="-240" y="28" width="720" height="320"/>
+            </g>
+          </g>
+          <circle class="tide-ring" cx="120" cy="120" r="102"/>
+        </svg>
+        <div class="tide-center">
+          <div class="tide-mode" id="tideModeLabel">Focus</div>
+          <div class="tide-time" id="timeText">25:00</div>
+          <div class="tide-sub">
+            <div class="session-dots" id="sessionDots"></div>
+            <div class="tide-hint" id="tideHint">Session 1 of 4</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="current-task" id="currentTaskChip" type="button" hidden>
+        <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg>
+        <span class="ct-copy">
+          <span class="ct-label">Focusing on</span>
+          <span class="ct-title" id="currentTaskTitle">—</span>
+        </span>
+      </button>
+
+      <div class="controls">
+        <button class="icon-btn" id="resetBtn" type="button" aria-label="Reset session" title="Reset session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button class="primary-btn" id="startBtn" type="button">
+          <svg class="btn-ico btn-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="btn-ico btn-ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+          <span class="btn-label" id="startBtnLabel">Start</span>
+        </button>
+        <button class="icon-btn" id="skipBtn" type="button" aria-label="Skip to next session" title="Skip to next session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5v13l9-6.5z" fill="currentColor" stroke="none"/><path d="M18 5v14"/></svg>
+        </button>
+      </div>
+      <div class="ends-at" id="endsAt" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============================== TASKS ============================== -->
+    <section class="view view-tasks" id="view-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+      <form class="task-composer" id="taskForm" autocomplete="off">
+        <input class="task-input" id="taskInput" type="text" maxlength="200" placeholder="Add a task to focus on…" aria-label="New task title">
+        <button class="icon-btn composer-add" type="submit" aria-label="Add task" title="Add task">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </form>
+      <div class="task-list" id="taskList" role="list"></div>
+    </section>
+
+    <!-- ============================== STATS ============================== -->
+    <section class="view view-stats" id="view-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalFocus">0m</div>
+          <div class="stat-label">Total focus</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statSessions">0</div>
+          <div class="stat-label">Sessions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statStreak">0d</div>
+          <div class="stat-label">Day streak</div>
+        </div>
+      </div>
+
+      <div class="panel goal-panel">
+        <div class="panel-head">
+          <span class="panel-title">Today's goal</span>
+          <span class="panel-side" id="goalSide">0 / 120 min</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0" id="goalBar">
+          <div class="progress-fill" id="goalFill"></div>
+        </div>
+        <div class="panel-foot" id="goalFoot">Every minute of focus counts.</div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <span class="panel-title">This week</span>
+          <span class="panel-side" id="weekTotal">0m focused</span>
+        </div>
+        <div class="chart" id="weekChart"></div>
+      </div>
+
+      <div class="panel history-panel">
+        <div class="panel-head">
+          <span class="panel-title">Recent sessions</span>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- ============================== SOUNDS ============================== -->
+    <section class="view view-sounds" id="view-sounds" role="tabpanel" aria-labelledby="tab-sounds" hidden>
+      <p class="view-lede">Synthesized soundscapes, generated live on your machine — no samples, no network.</p>
+      <div class="sound-list" role="radiogroup" aria-label="Ambient sound" id="soundList">
+        <button class="sound-row" data-sound="none" type="button" role="radio" aria-checked="true">
+          <svg class="sound-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+          <span class="sound-copy"><span class="sound-name">Silence</span><span class="sound-desc">Focus with no background sound</span></span>
+          <span class="sound-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </button>
+        <button class="sound-row" data-sound="waves" type="button" role="radio" aria-checked="false">
+          <svg class="sound-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M2.5 9.5c2.2-2.8 4.4-2.8 6.6 0s4.4 2.8 6.6 0 4.4-2.8 6.6 0"/>
+            <path d="M2.5 14.5c2.2-2.8 4.4-2.8 6.6 0s4.4 2.8 6.6 0 4.4-2.8 6.6 0"/>
+          </svg>
+          <span class="sound-copy"><span class="sound-name">Ocean waves</span><span class="sound-desc">Slow swells rolling onto shore</span></span>
+          <span class="sound-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </button>
+        <button class="sound-row" data-sound="rain" type="button" role="radio" aria-checked="false">
+          <svg class="sound-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.5A7.5 7.5 0 0 1 17 7.6 5.5 5.5 0 0 1 20 14.5H4z"/><path d="M8 17.5v2M12 17.5v3M16 17.5v2"/></svg>
+          <span class="sound-copy"><span class="sound-name">Gentle rain</span><span class="sound-desc">Soft rainfall with distant droplets</span></span>
+          <span class="sound-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </button>
+        <button class="sound-row" data-sound="wind" type="button" role="radio" aria-checked="false">
+          <svg class="sound-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.5 2.5 0 1 0-2.4-3.2M3 12h14.5a2.5 2.5 0 1 1-2.4 3.2M3 16h7.5a2.5 2.5 0 1 1-2.4 3.2"/></svg>
+          <span class="sound-copy"><span class="sound-name">Soft wind</span><span class="sound-desc">A slow breeze over the dunes</span></span>
+          <span class="sound-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </button>
+      </div>
+
+      <div class="panel volume-panel">
+        <div class="panel-head">
+          <span class="panel-title">Volume</span>
+          <span class="panel-side" id="volumeValue">70%</span>
+        </div>
+        <div class="volume-row">
+          <svg class="vol-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <input type="range" id="volumeSlider" min="0" max="100" step="5" value="70" aria-label="Ambient volume">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= SETTINGS ============================= -->
+    <section class="view view-settings" id="view-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="settings-group">
+        <div class="settings-group-title">Timer</div>
+        <div class="settings-row" data-setting="focusMinutes">
+          <span class="settings-label">Focus length</span>
+          <div class="stepper" data-min="1" data-max="90">
+            <button class="step-btn" data-step="-1" type="button" aria-label="Decrease focus length">−</button>
+            <span class="step-value">25 min</span>
+            <button class="step-btn" data-step="1" type="button" aria-label="Increase focus length">+</button>
+          </div>
+        </div>
+        <div class="settings-row" data-setting="shortBreakMinutes">
+          <span class="settings-label">Short break</span>
+          <div class="stepper" data-min="1" data-max="60">
+            <button class="step-btn" data-step="-1" type="button" aria-label="Decrease short break length">−</button>
+            <span class="step-value">5 min</span>
+            <button class="step-btn" data-step="1" type="button" aria-label="Increase short break length">+</button>
+          </div>
+        </div>
+        <div class="settings-row" data-setting="longBreakMinutes">
+          <span class="settings-label">Long break</span>
+          <div class="stepper" data-min="1" data-max="90">
+            <button class="step-btn" data-step="-1" type="button" aria-label="Decrease long break length">−</button>
+            <span class="step-value">15 min</span>
+            <button class="step-btn" data-step="1" type="button" aria-label="Increase long break length">+</button>
+          </div>
+        </div>
+        <div class="settings-row" data-setting="longBreakInterval">
+          <span class="settings-label">Long break every</span>
+          <div class="stepper" data-min="2" data-max="8">
+            <button class="step-btn" data-step="-1" type="button" aria-label="Decrease long break interval">−</button>
+            <span class="step-value">4 sessions</span>
+            <button class="step-btn" data-step="1" type="button" aria-label="Increase long break interval">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Flow</div>
+        <div class="settings-row">
+          <span class="settings-label">Auto-start breaks</span>
+          <button class="toggle" id="autoStartBreaks" role="switch" aria-checked="true" type="button" aria-label="Auto-start breaks"><span class="toggle-knob"></span></button>
+        </div>
+        <div class="settings-row">
+          <span class="settings-label">Auto-start focus</span>
+          <button class="toggle" id="autoStartFocus" role="switch" aria-checked="false" type="button" aria-label="Auto-start focus"><span class="toggle-knob"></span></button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Notifications</div>
+        <div class="settings-row">
+          <span class="settings-label">Session notifications</span>
+          <button class="toggle" id="notificationsEnabled" role="switch" aria-checked="true" type="button" aria-label="Session notifications"><span class="toggle-knob"></span></button>
+        </div>
+        <div class="settings-row">
+          <span class="settings-label">Completion chime</span>
+          <button class="toggle" id="chimeEnabled" role="switch" aria-checked="true" type="button" aria-label="Completion chime"><span class="toggle-knob"></span></button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Appearance</div>
+        <div class="settings-row settings-row-block">
+          <span class="settings-label">Theme</span>
+          <div class="segmented" role="group" aria-label="Theme" id="themeSegmented">
+            <button class="seg-btn" data-theme="system" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8M12 17.5V21"/></svg>
+              System
+            </button>
+            <button class="seg-btn" data-theme="light" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+              Light
+            </button>
+            <button class="seg-btn" data-theme="dark" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+              Dark
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Daily focus goal</div>
+        <div class="settings-row" data-setting="dailyGoalMinutes">
+          <span class="settings-label">Target</span>
+          <div class="stepper" data-min="15" data-max="480" data-step="15">
+            <button class="step-btn" data-step="-1" type="button" aria-label="Decrease daily goal">−</button>
+            <span class="step-value">120 min</span>
+            <button class="step-btn" data-step="1" type="button" aria-label="Increase daily goal">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group settings-group-data">
+        <div class="settings-group-title">Data</div>
+        <div class="settings-row settings-row-block">
+          <span class="settings-label">Reset settings to defaults<br><span class="settings-sub">Keeps your tasks and statistics</span></span>
+          <button class="ghost-btn" id="resetSettingsBtn" type="button">Reset</button>
+        </div>
+        <div class="settings-row settings-row-block">
+          <span class="settings-label">Clear statistics<br><span class="settings-sub">Erases focus history and streaks</span></span>
+          <button class="ghost-btn ghost-danger" id="clearStatsBtn" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="Sections" id="tabbar">
+    <button class="tab is-active" id="tab-timer" role="tab" aria-selected="true" aria-controls="view-timer" data-view="timer" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.8M9.5 2.5h5"/></svg>
+      <span>Timer</span>
+    </button>
+    <button class="tab" id="tab-tasks" role="tab" aria-selected="false" aria-controls="view-tasks" data-view="tasks" type="button" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.2l2.7 2.7L16.5 9"/></svg>
+      <span>Tasks</span>
+    </button>
+    <button class="tab" id="tab-stats" role="tab" aria-selected="false" aria-controls="view-stats" data-view="stats" type="button" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V13M12 20V5M19 20v-5"/></svg>
+      <span>Stats</span>
+    </button>
+    <button class="tab" id="tab-sounds" role="tab" aria-selected="false" aria-controls="view-sounds" data-view="sounds" type="button" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5A6.5 6.5 0 0 1 15.3 5.3 4.5 4.5 0 0 1 20 10.5H4z"/><path d="M8 14.5v2M12 14.5v3.5M16 14.5v2"/></svg>
+      <span>Sounds</span>
+    </button>
+    <button class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="view-settings" data-view="settings" type="button" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h10M18 7.5h2M4 16.5h2M10 16.5h10"/><circle cx="16" cy="7.5" r="2.2"/><circle cx="8" cy="16.5" r="2.2"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="sr-only" aria-live="polite" id="liveRegion"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
